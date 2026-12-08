@@ -1,9 +1,9 @@
 [
     {
         "id": "hero",
-        "eyebrow": "Brenna · Beskid Śląski · {season}",
-        "title": "Dom na końcu doliny.",
-        "text": "Dalej jest już tylko las, szlak i bardzo ciemne niebo. Cisza dla rodzin, światłowód dla tych, którzy pracują zdalnie.",
+        "eyebrow": "Brenna, Beskid Śląski - {season}",
+        "title": "Dom na Stoku",
+        "text": "Jesteśmy na końcu górskiej doliny. Dalej zaczyna się las, szlak pieszy i cisza. Idealne miejsce dla rodzin, i osób pracujących zdalnie.",
         "actions": [
             {
                 "label": "Zapytaj o termin",
@@ -11,7 +11,7 @@
                 "variant": "primary"
             },
             {
-                "label": "Co jest za furtką",
+                "label": "Co robić w okolicy?",
                 "href": "#okolica",
                 "variant": "outline"
             }
@@ -25,17 +25,16 @@
     },
     {
         "id": "area",
-        "title": "Co jest za furtką",
-        "text": "Brenna leży w dolinie Brennicy, otoczona szczytami Beskidu Śląskiego. Zimą śnieg i cisza, latem szlaki, rzeka i las."
+        "title": "Co robić w okolicy?"
     },
     {
         "id": "practical",
-        "title": "Praktycznie i szczerze",
-        "text": "Koniec doliny ma swoje uroki i swoje zasady. Lepiej wiedzieć przed przyjazdem."
+        "title": "Informacje",
+        "text": "Kilka informacji przydatnych przed przyjazdem."
     },
     {
         "id": "contact",
-        "title": "Zadzwoń albo napisz. Odpowiadamy osobiście.",
-        "text": "Nie ma tu systemu rezerwacji. Jest rodzina, która zna każdy kąt domu i doradzi, kiedy przyjechać."
+        "title": "Zadzwoń albo napisz.",
+        "text": "Nie mamy systemu rezerwacji. Nasza rodzina odpowie Państwu osobiście na wszyskie pytania."
     }
 ]

@@ -2,10 +2,10 @@
     {
         "id": "remote",
         "anchor": "praca",
-        "eyebrow": "Dla pracujących zdalnie",
-        "title": "Spotkanie o 10:00, szlak o 16:00",
+        "eyebrow": "",
+        "title": "Praca zdalna",
         "bullets": [
-            "Światłowód, nie internet z anteny",
+            "Szybki internet światłowodowy",
             "Duży stół przy oknie i cisza bez sąsiadów za ścianą",
             "Kawa na tarasie między rozmowami"
         ],
@@ -14,10 +14,10 @@
     {
         "id": "families",
         "anchor": "rodziny",
-        "eyebrow": "Dla rodzin",
-        "title": "Miejsce, gdzie dzieci mogą być głośno",
+        "eyebrow": "",
+        "title": "Dla rodzin",
         "bullets": [
-            "Ogród z huśtawką, bez ruchu ulicznego",
+            "Plac zabaw w ogrodzie",
             "Wspólny stół dla całej rodziny i kominek obok",
             "Łatwe szlaki na pierwsze górskie wyprawy"
         ],

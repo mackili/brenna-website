@@ -1,37 +1,46 @@
 {
     "ridge": {
-        "ariaLabel": "Sylwetki gór",
+        "ariaLabel": "Widok z domu, wysokości w skali",
         "peaks": [
             {
-                "name": "Czantoria Wielka",
-                "height": 995,
-                "x": 220,
-                "labelY": 50,
+                "name": "Błatnia",
+                "height": 917,
+                "x": 676.0,
+                "labelY": 121.6,
                 "anchor": "middle",
-                "stem": [76, 58]
+                "stem": [139.6, 127.6]
             },
             {
-                "name": "Przeł. Karkoszczonka",
-                "height": 729,
-                "x": 640,
-                "labelY": 104,
+                "name": "Beskid",
+                "height": 860,
+                "x": 1615.0,
+                "labelY": 136.4,
                 "anchor": "middle",
-                "stem": [150, 112]
+                "stem": [154.4, 142.4]
             },
             {
-                "name": "Hyrca",
-                "height": 929,
-                "x": 900,
-                "labelY": 78,
+                "name": "Beskidek",
+                "height": 830,
+                "x": 1793.0,
+                "labelY": 144.2,
                 "anchor": "middle",
-                "stem": [104, 86]
+                "stem": [162.2, 150.2]
             },
             {
                 "name": "Skrzyczne",
                 "height": 1257,
-                "x": 1196,
-                "labelY": 20,
-                "anchor": "start"
+                "x": 2122.0,
+                "labelY": 33.2,
+                "anchor": "middle",
+                "stem": [51.2, 39.2]
+            },
+            {
+                "name": "Kotarz",
+                "height": 973,
+                "x": 2820.0,
+                "labelY": 107.0,
+                "anchor": "middle",
+                "stem": [125.0, 113.0]
             }
         ]
     }

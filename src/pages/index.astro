@@ -84,7 +84,10 @@ const [facts, audiences, activities, practicalInfo, gallery] =
         top="sm"
         bottom="sm"
     >
-        <IconList items={facts.map(({ data }) => data)} />
+        <IconList
+            items={facts.map(({ data }) => data)}
+            align="center"
+        />
     </Section>
 
     <Section
@@ -105,6 +108,7 @@ const [facts, audiences, activities, practicalInfo, gallery] =
                         slot="media"
                         photo={data.photo}
                         height="300px"
+                        zoom={false}
                     />
                     <ul class="list-disc pl-5 leading-[1.8]">
                         {data.bullets.map((bullet) => (

@@ -22,7 +22,10 @@ const {
 } = Astro.props;
 const Heading = `h${level}` as "h2" | "h3";
 
-const cards = { surface: "bg-surface", outline: "border border-line" };
+const cards = {
+    surface: "bg-surface hover:bg-sunken",
+    outline: "border border-line hover:bg-surface",
+};
 const bodies = { surface: "gap-3.5 p-6 md:p-8", outline: "gap-3 p-7" };
 const titles = {
     surface:
@@ -34,7 +37,7 @@ const titles = {
 <article
     {id}
     class:list={[
-        "flex scroll-mt-6 flex-col overflow-hidden rounded-[20px]",
+        "relative flex scroll-mt-6 flex-col overflow-hidden rounded-[20px] transition duration-150 ease-in-out hover:z-10 motion-safe:hover:scale-101",
         cards[variant],
     ]}
 >

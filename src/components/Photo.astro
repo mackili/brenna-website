@@ -10,6 +10,8 @@ interface Props {
     radius?: string;
     /** Rendered width hint for the browser, used to choose a file size. */
     sizes?: string;
+    /** Enlarge the frame by 1% on hover. Turn off inside a card, which enlarges as a whole. */
+    zoom?: boolean;
 }
 
 const {
@@ -17,6 +19,7 @@ const {
     height = "300px",
     radius = "0",
     sizes = "(min-width: 1240px) 600px, 100vw",
+    zoom = true,
 } = Astro.props;
 
 // A themed slot renders each distinct photo once and CSS shows the one that belongs to the active theme.
@@ -60,7 +63,11 @@ const images = await Promise.all(
 ---
 
 <div
-    class="h-(--height) overflow-hidden rounded-(--radius) bg-sunken"
+    class:list={[
+        "relative h-(--height) overflow-hidden rounded-(--radius) bg-sunken",
+        zoom &&
+            "transition duration-150 ease-in-out hover:z-10 motion-safe:hover:scale-101",
+    ]}
     style={`--height: ${height}; --radius: ${radius}`}
 >
     {images.map(({ image, alt, themes }) => (

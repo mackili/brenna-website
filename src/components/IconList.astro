@@ -3,12 +3,20 @@ import Icon from "./Icon.astro";
 
 interface Props {
     items: { icon: string; text: string }[];
+    align?: "start" | "center";
 }
 
-const { items } = Astro.props;
+const { items, align = "start" } = Astro.props;
+
+const alignClass = { start: "justify-start", center: "justify-center" };
 ---
 
-<ul class="flex list-none flex-wrap gap-x-9 gap-y-3.5 p-0 text-base font-semibold">
+<ul
+    class:list={[
+        "flex list-none flex-wrap gap-x-9 gap-y-3.5 p-0 text-base font-semibold",
+        alignClass[align],
+    ]}
+>
     {items.map(({ icon, text }) => (
         <li class="flex items-center gap-2.5">
             <Icon

@@ -3,36 +3,36 @@
         "id": "trails",
         "icon": "Trees",
         "title": "Szlaki i lasy",
-        "text": "Od spaceru na Błatnią po pętlę na Skrzyczne. Blisko też ścieżka przyrodniczo-leśna Brenna Bukowa – Karkoszczonka i ścieżka Pogórze Bucze."
+        "text": "Od spaceru na Błatnią po pętlę na Skrzyczne. Blisko też ścieżka przyrodniczo-leśna Brenna Bukowa - Karkoszczonka i ścieżka Pogórze Bucze."
     },
     {
         "id": "bikes",
         "icon": "PersonCycling",
         "title": "Rower i e-MTB",
-        "text": "Leśne drogi zaczynają się przy domu, a nad Brennicą biegną spokojne ścieżki rowerowe — dobre także dla dzieci."
+        "text": "Leśne drogi zaczynają się przy domu, a nad Brennicą biegną spokojne ścieżki rowerowe - dobre także dla dzieci."
     },
     {
         "id": "ski",
         "icon": "CableCar",
         "title": "Narty",
-        "text": "Stok Węgierski obok nas jest dziś nieczynny — zostały łąki i cisza. Najbliższe wyciągi: Brenna Centrum (6 min autem) i Skidolina (15 min)."
+        "text": "Najbliższe wyciągi: Brenna Centrum (6 min autem) i Skidolina (15 min). Dobry dojazd jest też do Szczyrku, Wisły i Ustronia."
     },
     {
         "id": "sky",
         "icon": "MoonStar",
         "title": "Ciemne niebo",
-        "text": "Na końcu doliny prawie nie ma latarni. W pogodną noc widać Drogę Mleczną."
+        "text": "W naszej części doliny nie ma oświetlenia ulicznego. Po zmroku dobrze widoczne są gwiazdy i Droga Mleczna."
     },
     {
         "id": "active",
         "icon": "Kayak",
         "title": "Aktywnie w Brennej",
-        "text": "Hala Sportowa „Beskid”, ośrodek jazdy konnej „Hucuł”, przystanie kajakowe — na dni, kiedy dzieci mają za dużo energii."
+        "text": "W centrum Brennej działają wypożyczalnie sprzętu sportowego, park linowy, basen i centrum SPA."
     },
     {
         "id": "food",
         "icon": "Soup",
         "title": "Lokalne smaki",
-        "text": "Oscypek, staropolskie wędliny i zupy podawane w chlebie. Powiemy, gdzie warto zajrzeć."
+        "text": "Polecamy kaczmę \"Skalica\" z pysznym regionalnym jedzeniem, 15 minut piechotą od nas"
     }
 ]

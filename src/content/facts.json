@@ -1,7 +1,7 @@
 [
-    { "id": "internet", "icon": "Wifi", "text": "Światłowód · [X] Mb/s" },
-    { "id": "guests", "icon": "Users", "text": "Do [X] osób" },
+    { "id": "internet", "icon": "Wifi", "text": "Światłowód 200 Mb/s" },
+    { "id": "guests", "icon": "Users", "text": "Do 8 osób" },
     { "id": "fireplace", "icon": "Flame", "text": "Kominek" },
-    { "id": "garden", "icon": "Sprout", "text": "Ogród z huśtawką" },
+    { "id": "garden", "icon": "Sprout", "text": "Ogród z placem zabaw" },
     { "id": "sky", "icon": "MoonStar", "text": "Ciemne niebo nocą" }
 ]

@@ -1,16 +1,32 @@
 [
-    { "id": "internet", "label": "Internet", "value": "Światłowód, [X] Mb/s" },
+    {
+        "id": "internet",
+        "label": "Internet",
+        "value": "Mamy internet światłowodowy zapewniający prędkość 200 Mb/s, spokojnie wystarczy do pracy zdalnej."
+    },
     {
         "id": "access",
         "label": "Dojazd",
-        "value": "[Ostatni odcinek drogi, zimą …]"
+        "value": "Ostatnie 100 m drogi dojazdowej jest nieutwardzone. Zimą podjazd może sprawiać trudności, dlatego polecamy wziąć ze sobą łańcuchy."
     },
-    { "id": "shop", "label": "Najbliższy sklep", "value": "[X] km" },
+    {
+        "id": "shop",
+        "label": "Najbliższy sklep",
+        "value": "Delikatesy Centrum Brenna Bukowa, 2 km"
+    },
     {
         "id": "evening",
         "label": "Wieczorem",
-        "value": "Naprawdę ciemno — weź czołówkę"
+        "value": "W okolicy domu nie ma lamp ulicznych, więc po zmroku można podziwiać gwiazdy. Warto zabrać ze sobą teleskop, lub latarkę (na wieczorny space)"
     },
-    { "id": "parking", "label": "Parking", "value": "Na posesji" },
-    { "id": "pets", "label": "Zwierzęta", "value": "[TAK / NIE]" }
+    {
+        "id": "parking",
+        "label": "Parking",
+        "value": "Dom posiada garaż i jedno dodatkowe miejsce parkingowe na posesji"
+    },
+    {
+        "id": "pets",
+        "label": "Zwierzęta",
+        "value": "Grzeczne pupile są mile widziane. Prosimy o wcześniejsze poinformowanie nas o tym, że przyjeżdżacie ze zwierzęciem."
+    }
 ]
