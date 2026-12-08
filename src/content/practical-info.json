@@ -1,0 +1,16 @@
+[
+    { "id": "internet", "label": "Internet", "value": "Światłowód, [X] Mb/s" },
+    {
+        "id": "access",
+        "label": "Dojazd",
+        "value": "[Ostatni odcinek drogi, zimą …]"
+    },
+    { "id": "shop", "label": "Najbliższy sklep", "value": "[X] km" },
+    {
+        "id": "evening",
+        "label": "Wieczorem",
+        "value": "Naprawdę ciemno — weź czołówkę"
+    },
+    { "id": "parking", "label": "Parking", "value": "Na posesji" },
+    { "id": "pets", "label": "Zwierzęta", "value": "[TAK / NIE]" }
+]

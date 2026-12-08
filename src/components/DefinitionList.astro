@@ -1,0 +1,21 @@
+---
+import Eyebrow from './Eyebrow.astro';
+
+interface Props {
+    items: { label: string; value: string }[];
+}
+
+const { items } = Astro.props;
+---
+
+<dl class="grid grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))] gap-x-8">
+    {items.map(({ label, value }) => (
+        <div class="border-t border-line py-[18px]">
+            <Eyebrow
+                as="dt"
+                text={label}
+            />
+            <dd class="mt-1.5 font-semibold text-ink">{value}</dd>
+        </div>
+    ))}
+</dl>

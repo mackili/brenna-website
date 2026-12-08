@@ -1,0 +1,21 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+    items: { icon: string; text: string }[];
+}
+
+const { items } = Astro.props;
+---
+
+<ul class="flex list-none flex-wrap gap-x-9 gap-y-3.5 p-0 text-base font-semibold">
+    {items.map(({ icon, text }) => (
+        <li class="flex items-center gap-2.5">
+            <Icon
+                name={icon}
+                size={22}
+            />
+            {text}
+        </li>
+    ))}
+</ul>

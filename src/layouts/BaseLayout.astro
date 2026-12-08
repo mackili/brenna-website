@@ -1,0 +1,97 @@
+---
+import { Font } from "astro:assets";
+import { getSite, getThemeCss } from "../lib/content";
+import "../styles/global.css";
+
+const site = await getSite();
+const themeCss = await getThemeCss();
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const favicon = `${import.meta.env.BASE_URL}favicon.svg`;
+---
+
+<!doctype html>
+<html
+    lang={site.lang}
+    class="motion-safe:scroll-smooth"
+>
+    <head>
+        <meta charset="utf-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1"
+        />
+        <link
+            rel="sitemap"
+            href="/sitemap-index.xml"
+        />
+        <title>{site.title}</title>
+        <meta
+            name="description"
+            content={site.description}
+        />
+        <link
+            rel="canonical"
+            href={canonical}
+        />
+        <link
+            rel="icon"
+            type="image/svg+xml"
+            href={favicon}
+        />
+        <meta
+            property="og:type"
+            content="website"
+        />
+        <meta
+            property="og:locale"
+            content="pl_PL"
+        />
+        <meta
+            property="og:title"
+            content={site.title}
+        />
+        <meta
+            property="og:description"
+            content={site.description}
+        />
+        <meta
+            property="og:url"
+            content={canonical}
+        />
+        <meta
+            name="generator"
+            content={Astro.generator}
+        />
+        <Font
+            cssVariable="--font-schibsted"
+            preload
+        />
+        <style set:html={themeCss} />
+        <!-- Picks the theme before first paint: saved choice, else the month (Nov-Mar winter) and the system dark mode. -->
+        <script is:inline>
+            (function () {
+                var root = document.documentElement;
+                var season, mode;
+                try {
+                    season = localStorage.getItem("season");
+                    mode = localStorage.getItem("mode");
+                } catch (e) {}
+                if (season !== "winter" && season !== "summer") {
+                    var month = new Date().getMonth();
+                    season = month >= 10 || month <= 2 ? "winter" : "summer";
+                }
+                if (mode !== "day" && mode !== "night") {
+                    mode = matchMedia("(prefers-color-scheme: dark)").matches
+                        ? "night"
+                        : "day";
+                }
+                root.dataset.season = season;
+                root.dataset.mode = mode;
+                root.dataset.theme = season + "-" + mode;
+            })();
+        </script>
+    </head>
+    <body class="bg-page font-sans text-[17px] leading-[1.55] text-copy">
+        <slot />
+    </body>
+</html>

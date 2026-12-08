@@ -1,0 +1,7 @@
+[
+    { "id": "internet", "icon": "Wifi", "text": "Światłowód · [X] Mb/s" },
+    { "id": "guests", "icon": "Users", "text": "Do [X] osób" },
+    { "id": "fireplace", "icon": "Flame", "text": "Kominek" },
+    { "id": "garden", "icon": "Sprout", "text": "Ogród z huśtawką" },
+    { "id": "sky", "icon": "MoonStar", "text": "Ciemne niebo nocą" }
+]

@@ -1,0 +1,52 @@
+[
+    {
+        "id": "terrace-winter-day",
+        "image": "../assets/photos/terrace-winter-day.jpg",
+        "alt": "Słoneczny taras zimą z widokiem na ośnieżony stok"
+    },
+    {
+        "id": "house-night",
+        "image": "../assets/photos/house-night.jpg",
+        "alt": "Dom nocą, balkony podświetlone lampkami"
+    },
+    {
+        "id": "garden-swing-summer",
+        "image": "../assets/photos/garden-swing-summer.jpg",
+        "alt": "Ogród z huśtawką latem"
+    },
+    {
+        "id": "terrace-night",
+        "image": "../assets/photos/terrace-night.jpg",
+        "alt": "Taras nocą z leżakami i lampami"
+    },
+    {
+        "id": "work-table",
+        "image": "../assets/photos/work-table.jpg",
+        "alt": "Duży stół przy oknie z widokiem na ogród"
+    },
+    {
+        "id": "gnomes-windowsill",
+        "image": "../assets/photos/gnomes-windowsill.jpg",
+        "alt": "Skrzaty na parapecie, za oknem śnieg"
+    },
+    {
+        "id": "dining-fireplace",
+        "image": "../assets/photos/dining-fireplace.jpg",
+        "alt": "Jadalnia z kominkiem"
+    },
+    {
+        "id": "bedroom",
+        "image": "../assets/photos/bedroom.jpg",
+        "alt": "Sypialnia"
+    },
+    {
+        "id": "kitchen",
+        "image": "../assets/photos/kitchen.jpg",
+        "alt": "Kuchnia"
+    },
+    {
+        "id": "balcony-view-winter",
+        "image": "../assets/photos/balcony-view-winter.jpg",
+        "alt": "Widok z balkonu zimą"
+    }
+]

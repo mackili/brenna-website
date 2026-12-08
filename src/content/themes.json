@@ -1,0 +1,114 @@
+[
+    {
+        "id": "winter-day",
+        "season": "winter",
+        "mode": "day",
+        "seasonLabel": "zima",
+        "colors": {
+            "sky": "#F4F5F1",
+            "bg": "#F4F5F1",
+            "surface": "#FFFFFF",
+            "sunken": "#E7ECE8",
+            "ink": "#1D2528",
+            "text": "#374246",
+            "muted": "#59666B",
+            "line": "#D3DAD6",
+            "primary": "#2F5A4C",
+            "onPrimary": "#FFFFFF",
+            "near": "#4F635C"
+        },
+        "ridge": {
+            "far": "#D3DCDD",
+            "mid": "#A7B7B6",
+            "near": "#4F635C",
+            "lamp": "#4F635C",
+            "label": "#33433F",
+            "star": "#FFFFFF",
+            "stars": 0
+        }
+    },
+    {
+        "id": "winter-night",
+        "season": "winter",
+        "mode": "night",
+        "seasonLabel": "zima",
+        "colors": {
+            "sky": "#1B2530",
+            "bg": "#11161B",
+            "surface": "#182027",
+            "sunken": "#0E1317",
+            "ink": "#EEF0EC",
+            "text": "#CDD3D2",
+            "muted": "#9AA5AA",
+            "line": "#2A343B",
+            "primary": "#E3B86B",
+            "onPrimary": "#1A1508",
+            "near": "#0B0F13"
+        },
+        "ridge": {
+            "far": "#2A3541",
+            "mid": "#151D25",
+            "near": "#0B0F13",
+            "lamp": "#E3B86B",
+            "label": "#B3BEC3",
+            "star": "#E9EDF0",
+            "stars": 0.9
+        }
+    },
+    {
+        "id": "summer-day",
+        "season": "summer",
+        "mode": "day",
+        "seasonLabel": "lato",
+        "colors": {
+            "sky": "#F6F5EE",
+            "bg": "#F6F5EE",
+            "surface": "#FFFFFF",
+            "sunken": "#ECEDE2",
+            "ink": "#1E261F",
+            "text": "#3A443B",
+            "muted": "#5B665C",
+            "line": "#D6DACF",
+            "primary": "#3B6B3F",
+            "onPrimary": "#FFFFFF",
+            "near": "#46613F"
+        },
+        "ridge": {
+            "far": "#ADC1A4",
+            "mid": "#7D9A74",
+            "near": "#46613F",
+            "lamp": "#46613F",
+            "label": "#2F3D2E",
+            "star": "#FFFFFF",
+            "stars": 0
+        }
+    },
+    {
+        "id": "summer-night",
+        "season": "summer",
+        "mode": "night",
+        "seasonLabel": "lato",
+        "colors": {
+            "sky": "#1A2420",
+            "bg": "#101412",
+            "surface": "#171E1A",
+            "sunken": "#0C100E",
+            "ink": "#EEF0EA",
+            "text": "#CBD3CC",
+            "muted": "#9AA69E",
+            "line": "#27312B",
+            "primary": "#E3B86B",
+            "onPrimary": "#1A1508",
+            "near": "#0B100D"
+        },
+        "ridge": {
+            "far": "#1F2B24",
+            "mid": "#141C17",
+            "near": "#0B100D",
+            "lamp": "#E3B86B",
+            "label": "#AEB9B1",
+            "star": "#EEF0E4",
+            "stars": 0.8
+        }
+    }
+]

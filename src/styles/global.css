@@ -1,0 +1,36 @@
+@import 'tailwindcss';
+
+/*
+ * Theme colours are runtime CSS variables (--theme-*), generated from the `themes` collection by
+ * getThemeCss() in lib/content.ts and switched by <html data-theme="season-mode">.
+ * `inline` makes utilities such as bg-sky or text-ink reference those variables directly.
+ */
+@theme inline {
+    --font-sans: var(--font-schibsted), system-ui, sans-serif;
+
+    --color-page: var(--theme-bg);
+    --color-sky: var(--theme-sky);
+    --color-surface: var(--theme-surface);
+    --color-sunken: var(--theme-sunken);
+    --color-ink: var(--theme-ink);
+    --color-copy: var(--theme-text);
+    --color-muted: var(--theme-muted);
+    --color-line: var(--theme-line);
+    --color-primary: var(--theme-primary);
+    --color-on-primary: var(--theme-onPrimary);
+    --color-near: var(--theme-near);
+
+    --color-ridge-far: var(--theme-ridge-far);
+    --color-ridge-mid: var(--theme-ridge-mid);
+    --color-ridge-near: var(--theme-ridge-near);
+    --color-ridge-lamp: var(--theme-ridge-lamp);
+    --color-ridge-label: var(--theme-ridge-label);
+    --color-ridge-star: var(--theme-ridge-star);
+}
+
+@layer base {
+    :focus-visible {
+        outline: 3px solid currentColor;
+        outline-offset: 3px;
+    }
+}

@@ -1,0 +1,18 @@
+---
+interface Props {
+    gap?: string;
+    align?: 'stretch' | 'center';
+}
+
+const { gap = '24px', align = 'stretch' } = Astro.props;
+---
+
+<div
+    class:list={[
+        'flex flex-col gap-(--gap)',
+        align === 'center' ? 'items-center' : 'items-stretch',
+    ]}
+    style={`--gap: ${gap}`}
+>
+    <slot />
+</div>

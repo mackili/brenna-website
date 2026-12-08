@@ -1,0 +1,8 @@
+[
+    { "id": "dining", "photo": "dining-fireplace" },
+    { "id": "bedroom", "photo": "bedroom" },
+    { "id": "kitchen", "photo": "kitchen" },
+    { "id": "balcony", "photo": "balcony-view-winter" },
+    { "id": "terrace", "photo": "terrace-night" },
+    { "id": "gnomes", "photo": "gnomes-windowsill" }
+]

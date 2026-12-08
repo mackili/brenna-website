@@ -1,0 +1,73 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+    /** Which <html> data attribute the group controls, e.g. "season" or "mode". */
+    axis: string;
+    label: string;
+    options: { value: string; label: string; icon?: string }[];
+}
+
+const { axis, label, options } = Astro.props;
+---
+
+<!-- Hidden until the script below runs (data-ready): without JavaScript the toggles would do nothing. -->
+<div
+    class="hidden gap-1 rounded-full bg-black/25 p-1 data-ready:inline-flex"
+    role="group"
+    aria-label={label}
+    data-toggle-group
+>
+    {options.map(({ value, label, icon }) => (
+        <button
+            type="button"
+            class="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full border-0 bg-transparent px-4 text-[15px] font-semibold text-inherit aria-pressed:bg-white aria-pressed:text-[#1d2528]"
+            data-theme-axis={axis}
+            data-value={value}
+            aria-pressed="false"
+        >
+            {icon && (
+                <Icon
+                    name={icon}
+                    size={18}
+                />
+            )}
+            {label}
+        </button>
+    ))}
+</div>
+
+<script>
+    const root = document.documentElement;
+    const buttons =
+        document.querySelectorAll<HTMLButtonElement>('[data-theme-axis]');
+
+    function sync() {
+        for (const button of buttons) {
+            button.setAttribute(
+                'aria-pressed',
+                String(
+                    root.dataset[button.dataset.themeAxis!] ===
+                        button.dataset.value,
+                ),
+            );
+        }
+    }
+
+    for (const button of buttons) {
+        button.addEventListener('click', () => {
+            const axis = button.dataset.themeAxis!;
+            root.dataset[axis] = button.dataset.value!;
+            root.dataset.theme = `${root.dataset.season}-${root.dataset.mode}`;
+            try {
+                localStorage.setItem(axis, button.dataset.value!);
+            } catch {}
+            sync();
+        });
+    }
+
+    document
+        .querySelectorAll<HTMLElement>('[data-toggle-group]')
+        .forEach((group) => (group.dataset.ready = ''));
+    sync();
+</script>

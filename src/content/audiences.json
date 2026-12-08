@@ -1,0 +1,31 @@
+[
+    {
+        "id": "remote",
+        "anchor": "praca",
+        "eyebrow": "Dla pracujących zdalnie",
+        "title": "Spotkanie o 10:00, szlak o 16:00",
+        "bullets": [
+            "Światłowód, nie internet z anteny",
+            "Duży stół przy oknie i cisza bez sąsiadów za ścianą",
+            "Kawa na tarasie między rozmowami"
+        ],
+        "photo": "work-table"
+    },
+    {
+        "id": "families",
+        "anchor": "rodziny",
+        "eyebrow": "Dla rodzin",
+        "title": "Miejsce, gdzie dzieci mogą być głośno",
+        "bullets": [
+            "Ogród z huśtawką, bez ruchu ulicznego",
+            "Wspólny stół dla całej rodziny i kominek obok",
+            "Łatwe szlaki na pierwsze górskie wyprawy"
+        ],
+        "photo": {
+            "winter-day": "gnomes-windowsill",
+            "winter-night": "gnomes-windowsill",
+            "summer-day": "dining-fireplace",
+            "summer-night": "dining-fireplace"
+        }
+    }
+]

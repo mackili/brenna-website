@@ -1,0 +1,39 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+    href: string;
+    variant?: 'primary' | 'outline';
+    size?: 'sm' | 'md' | 'lg';
+    icon?: string;
+}
+
+const { href, variant = 'primary', size = 'md', icon } = Astro.props;
+
+const variants = {
+    primary: 'border-transparent bg-primary text-on-primary',
+    outline: 'border-ink text-ink',
+};
+const sizes = {
+    sm: 'gap-2 px-5 py-[11px] text-[15px]',
+    md: 'gap-2.5 px-7 py-3.5',
+    lg: 'gap-2.5 px-[30px] py-4 text-[19px]',
+};
+---
+
+<a
+    {href}
+    class:list={[
+        'inline-flex items-center rounded-full border-[1.5px] font-bold no-underline tabular-nums hover:opacity-80',
+        variants[variant],
+        sizes[size],
+    ]}
+>
+    {icon && (
+        <Icon
+            name={icon}
+            size={size === 'lg' ? 20 : 18}
+        />
+    )}
+    <slot />
+</a>

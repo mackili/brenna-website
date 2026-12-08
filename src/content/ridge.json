@@ -1,0 +1,38 @@
+{
+    "ridge": {
+        "ariaLabel": "Sylwetki gór",
+        "peaks": [
+            {
+                "name": "Czantoria Wielka",
+                "height": 995,
+                "x": 220,
+                "labelY": 50,
+                "anchor": "middle",
+                "stem": [76, 58]
+            },
+            {
+                "name": "Przeł. Karkoszczonka",
+                "height": 729,
+                "x": 640,
+                "labelY": 104,
+                "anchor": "middle",
+                "stem": [150, 112]
+            },
+            {
+                "name": "Hyrca",
+                "height": 929,
+                "x": 900,
+                "labelY": 78,
+                "anchor": "middle",
+                "stem": [104, 86]
+            },
+            {
+                "name": "Skrzyczne",
+                "height": 1257,
+                "x": 1196,
+                "labelY": 20,
+                "anchor": "start"
+            }
+        ]
+    }
+}

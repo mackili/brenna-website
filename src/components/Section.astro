@@ -1,0 +1,66 @@
+---
+type Space = 'none' | 'xs' | 'sm' | 'md' | 'lg';
+
+interface Props {
+    as?: 'section' | 'div' | 'header';
+    id?: string;
+    /** Background band. "none" leaves the page background. */
+    tone?: 'none' | 'sky' | 'surface' | 'sunken' | 'near';
+    top?: Space;
+    bottom?: Space;
+    /** Full-bleed content, without the centred container. */
+    bleed?: boolean;
+    /** Hairline above the section. */
+    bordered?: boolean;
+}
+
+const {
+    as: Tag = 'section',
+    id,
+    tone = 'none',
+    top = 'lg',
+    bottom = 'lg',
+    bleed = false,
+    bordered = false,
+} = Astro.props;
+
+const tones = {
+    none: '',
+    sky: 'bg-sky',
+    surface: 'bg-surface',
+    sunken: 'bg-sunken',
+    near: 'bg-near text-white',
+};
+const tops = {
+    none: 'pt-0',
+    xs: 'pt-2',
+    sm: 'pt-6',
+    md: 'pt-8 md:pt-12',
+    lg: 'pt-14 md:pt-24',
+};
+const bottoms = {
+    none: 'pb-0',
+    xs: 'pb-2',
+    sm: 'pb-6',
+    md: 'pb-8 md:pb-12',
+    lg: 'pb-14 md:pb-24',
+};
+---
+
+<Tag
+    {id}
+    class:list={[
+        tones[tone],
+        tops[top],
+        bottoms[bottom],
+        bordered && 'border-t border-line',
+    ]}
+>
+    {bleed ? (
+        <slot />
+    ) : (
+        <div class="mx-auto max-w-[1240px] px-5 md:px-8">
+            <slot />
+        </div>
+    )}
+</Tag>

@@ -1,11 +1,209 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Button from "../components/Button.astro";
+import Card from "../components/Card.astro";
+import DefinitionList from "../components/DefinitionList.astro";
+import Grid from "../components/Grid.astro";
+import IconList from "../components/IconList.astro";
+import Photo from "../components/Photo.astro";
+import Ridge from "../components/Ridge.astro";
+import Section from "../components/Section.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import Split from "../components/Split.astro";
+import Stack from "../components/Stack.astro";
+import TextBlock from "../components/TextBlock.astro";
+import { getContact, getOrdered, getSection } from "../lib/content";
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const [hero, area, practical, contactSection] = await Promise.all(
+    ["hero", "area", "practical", "contact"].map(getSection),
+);
+const contact = await getContact();
+const [facts, audiences, activities, practicalInfo, gallery] =
+    await Promise.all([
+        getOrdered("facts"),
+        getOrdered("audiences"),
+        getOrdered("activities"),
+        getOrdered("practicalInfo"),
+        getOrdered("gallery"),
+    ]);
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<BaseLayout>
+    <SiteHeader />
+
+    <Section
+        as="div"
+        tone="sky"
+        top="sm"
+        bottom="xs"
+    >
+        <Split
+            ratio="1fr 1.15fr"
+            gap="48px"
+        >
+            <TextBlock
+                level={1}
+                size="display"
+                eyebrow={hero.eyebrow}
+                title={hero.title}
+                text={hero.text}
+            >
+                {hero.actions.map(({ label, href, variant }) => (
+                    <Button
+                        {href}
+                        {variant}
+                    >
+                        {label}
+                    </Button>
+                ))}
+            </TextBlock>
+            {hero.photo && (
+                <Photo
+                    photo={hero.photo}
+                    height="clamp(280px, 48vw, 500px)"
+                    radius="20px"
+                    sizes="(min-width: 1240px) 640px, 100vw"
+                />
+            )}
+        </Split>
+    </Section>
+    <Section
+        as="div"
+        tone="sky"
+        top="none"
+        bottom="none"
+        bleed
+    >
+        <Ridge />
+    </Section>
+
+    <Section
+        as="div"
+        tone="near"
+        top="sm"
+        bottom="sm"
+    >
+        <IconList items={facts.map(({ data }) => data)} />
+    </Section>
+
+    <Section
+        top="lg"
+        bottom="md"
+    >
+        <Grid
+            min="380px"
+            gap="28px"
+        >
+            {audiences.map(({ data }) => (
+                <Card
+                    id={data.anchor}
+                    eyebrow={data.eyebrow}
+                    title={data.title}
+                >
+                    <Photo
+                        slot="media"
+                        photo={data.photo}
+                        height="300px"
+                    />
+                    <ul class="list-disc pl-5 leading-[1.8]">
+                        {data.bullets.map((bullet) => (
+                            <li>{bullet}</li>
+                        ))}
+                    </ul>
+                </Card>
+            ))}
+        </Grid>
+    </Section>
+
+    <Section
+        id="okolica"
+        top="md"
+        bottom="lg"
+    >
+        <Stack gap="36px">
+            <TextBlock
+                title={area.title}
+                text={area.text}
+            />
+            <Grid min="320px">
+                {activities.map(({ data }) => (
+                    <Card
+                        variant="outline"
+                        level={3}
+                        icon={data.icon}
+                        title={data.title}
+                    >
+                        <p class="leading-[1.6]">{data.text}</p>
+                    </Card>
+                ))}
+            </Grid>
+        </Stack>
+    </Section>
+
+    <Section tone="sunken">
+        <Grid
+            min="260px"
+            gap="14px"
+        >
+            {gallery.map(({ data }) => (
+                <Photo
+                    photo={data.photo}
+                    height="300px"
+                    radius="14px"
+                    sizes="(min-width: 1240px) 380px, (min-width: 600px) 50vw, 100vw"
+                />
+            ))}
+        </Grid>
+    </Section>
+
+    <Section id="info">
+        <Split
+            ratio="1fr 2fr"
+            gap="56px"
+            align="start"
+        >
+            <TextBlock
+                title={practical.title}
+                text={practical.text}
+            />
+            <DefinitionList items={practicalInfo.map(({ data }) => data)} />
+        </Split>
+    </Section>
+
+    <Section
+        id="kontakt"
+        tone="surface"
+        bordered
+    >
+        <Stack
+            align="center"
+            gap="22px"
+        >
+            <TextBlock
+                size="lg"
+                align="center"
+                title={contactSection.title}
+                text={contactSection.text}
+            >
+                <Button
+                    href={contact.phoneHref}
+                    icon="Phone"
+                    size="lg"
+                >
+                    {contact.phone}
+                </Button>
+                <Button
+                    href={contact.emailHref}
+                    icon="Mail"
+                    size="lg"
+                    variant="outline"
+                >
+                    {contact.email}
+                </Button>
+            </TextBlock>
+        </Stack>
+    </Section>
+
+    <SiteFooter />
+</BaseLayout>

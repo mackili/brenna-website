@@ -1,0 +1,82 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, getEntry } from 'astro:content';
+import type { PhotoSlot } from '../lib/content';
+
+interface Props {
+    photo: PhotoSlot;
+    /** CSS height of the frame. The photo is cropped to fill it. */
+    height?: string;
+    radius?: string;
+    /** Rendered width hint for the browser, used to choose a file size. */
+    sizes?: string;
+}
+
+const {
+    photo,
+    height = '300px',
+    radius = '0',
+    sizes = '(min-width: 1240px) 600px, 100vw',
+} = Astro.props;
+
+// A themed slot renders each distinct photo once and CSS shows the one that belongs to the active theme.
+// Full class names so Tailwind can see them. Without JavaScript <html> has no data-theme and winter-day is shown.
+const showInTheme: Record<string, string> = {
+    'winter-day':
+        'in-data-[theme=winter-day]:block [:root:not([data-theme])_&]:block',
+    'winter-night': 'in-data-[theme=winter-night]:block',
+    'summer-day': 'in-data-[theme=summer-day]:block',
+    'summer-night': 'in-data-[theme=summer-night]:block',
+};
+
+const themeIds = (await getCollection('themes')).map((theme) => theme.id);
+const refs =
+    'collection' in photo ? [{ ref: photo, themes: [] as string[] }] : [];
+if (!('collection' in photo)) {
+    const byPhoto = new Map<
+        string,
+        { ref: (typeof photo)[string]; themes: string[] }
+    >();
+    for (const themeId of themeIds) {
+        const ref = photo[themeId];
+        if (!ref)
+            throw new Error(`Photo slot has no photo for theme "${themeId}"`);
+        const group = byPhoto.get(ref.id) ?? { ref, themes: [] };
+        group.themes.push(themeId);
+        byPhoto.set(ref.id, group);
+    }
+    refs.push(...byPhoto.values());
+}
+const images = await Promise.all(
+    refs.map(async ({ ref, themes }) => {
+        const entry = await getEntry(ref);
+        if (!entry)
+            throw new Error(
+                `Photo "${ref.id}" not found in the photos collection`,
+            );
+        return { ...entry.data, themes };
+    }),
+);
+---
+
+<div
+    class="h-(--height) overflow-hidden rounded-(--radius) bg-sunken"
+    style={`--height: ${height}; --radius: ${radius}`}
+>
+    {images.map(({ image, alt, themes }) => (
+        <Image
+            src={image}
+            {alt}
+            widths={[400, 640, 1024]}
+            {sizes}
+            loading="lazy"
+            decoding="async"
+            class:list={[
+                'size-full object-cover',
+                themes.length
+                    ? ['hidden', themes.map((id) => showInTheme[id])]
+                    : 'block',
+            ]}
+        />
+    ))}
+</div>

@@ -1,0 +1,58 @@
+---
+import Eyebrow from './Eyebrow.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+    /** "surface": filled card, usually with a photo. "outline": bordered card, usually with an icon. */
+    variant?: 'surface' | 'outline';
+    title: string;
+    eyebrow?: string;
+    icon?: string;
+    id?: string;
+    level?: 2 | 3;
+}
+
+const {
+    variant = 'surface',
+    title,
+    eyebrow,
+    icon,
+    id,
+    level = 2,
+} = Astro.props;
+const Heading = `h${level}` as 'h2' | 'h3';
+
+const cards = { surface: 'bg-surface', outline: 'border border-line' };
+const bodies = { surface: 'gap-3.5 p-6 md:p-8', outline: 'gap-3 p-7' };
+const titles = {
+    surface:
+        'text-[clamp(28px,4vw,36px)] leading-[1.08] font-medium tracking-[-0.025em]',
+    outline: 'text-[22px] font-semibold',
+};
+---
+
+<article
+    {id}
+    class:list={[
+        'flex scroll-mt-6 flex-col overflow-hidden rounded-[20px]',
+        cards[variant],
+    ]}
+>
+    {Astro.slots.has('media') && (
+        <div>
+            <slot name="media" />
+        </div>
+    )}
+    <div class:list={['flex flex-col', bodies[variant]]}>
+        {icon && (
+            <Icon
+                name={icon}
+                size={32}
+                class="text-primary"
+            />
+        )}
+        {eyebrow && <Eyebrow text={eyebrow} />}
+        <Heading class:list={['text-ink', titles[variant]]}>{title}</Heading>
+        <slot />
+    </div>
+</article>

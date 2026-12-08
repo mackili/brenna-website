@@ -1,0 +1,28 @@
+{
+    "site": {
+        "lang": "pl",
+        "brand": "Dom na Stoku",
+        "domain": "domnastoku.pl",
+        "title": "Dom na Stoku — dom na końcu doliny, Brenna",
+        "description": "Rodzinny dom na końcu doliny w Brennej, w Beskidzie Śląskim. Cisza dla rodzin, światłowód dla pracujących zdalnie, bardzo ciemne niebo.",
+        "nav": [
+            { "label": "Praca zdalna", "href": "#praca" },
+            { "label": "Rodziny", "href": "#rodziny" },
+            { "label": "Okolica", "href": "#okolica" },
+            { "label": "Praktycznie", "href": "#info" }
+        ],
+        "callLabel": "Zadzwoń",
+        "footerLabel": "Dom na Stoku",
+        "themeSwitcher": {
+            "label": "Wygląd strony",
+            "seasons": [
+                { "value": "winter", "label": "Zima" },
+                { "value": "summer", "label": "Lato" }
+            ],
+            "modes": [
+                { "value": "day", "label": "Dzień", "icon": "Sun" },
+                { "value": "night", "label": "Noc", "icon": "Moon" }
+            ]
+        }
+    }
+}

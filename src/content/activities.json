@@ -1,0 +1,38 @@
+[
+    {
+        "id": "trails",
+        "icon": "Trees",
+        "title": "Szlaki i lasy",
+        "text": "Od spaceru na Błatnią po pętlę na Skrzyczne. Blisko też ścieżka przyrodniczo-leśna Brenna Bukowa – Karkoszczonka i ścieżka Pogórze Bucze."
+    },
+    {
+        "id": "bikes",
+        "icon": "PersonCycling",
+        "title": "Rower i e-MTB",
+        "text": "Leśne drogi zaczynają się przy domu, a nad Brennicą biegną spokojne ścieżki rowerowe — dobre także dla dzieci."
+    },
+    {
+        "id": "ski",
+        "icon": "CableCar",
+        "title": "Narty",
+        "text": "Stok Węgierski obok nas jest dziś nieczynny — zostały łąki i cisza. Najbliższe wyciągi: Brenna Centrum (6 min autem) i Skidolina (15 min)."
+    },
+    {
+        "id": "sky",
+        "icon": "MoonStar",
+        "title": "Ciemne niebo",
+        "text": "Na końcu doliny prawie nie ma latarni. W pogodną noc widać Drogę Mleczną."
+    },
+    {
+        "id": "active",
+        "icon": "Kayak",
+        "title": "Aktywnie w Brennej",
+        "text": "Hala Sportowa „Beskid”, ośrodek jazdy konnej „Hucuł”, przystanie kajakowe — na dni, kiedy dzieci mają za dużo energii."
+    },
+    {
+        "id": "food",
+        "icon": "Soup",
+        "title": "Lokalne smaki",
+        "text": "Oscypek, staropolskie wędliny i zupy podawane w chlebie. Powiemy, gdzie warto zajrzeć."
+    }
+]

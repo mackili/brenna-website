@@ -1,0 +1,70 @@
+---
+import Button from './Button.astro';
+import Section from './Section.astro';
+import { getContact, getSite } from '../lib/content';
+
+const site = await getSite();
+const contact = await getContact();
+---
+
+<Section
+    as="header"
+    tone="sky"
+    top="sm"
+    bottom="sm"
+>
+    <div class="flex flex-wrap items-center justify-between gap-x-5 gap-y-4">
+        <a
+            href={import.meta.env.BASE_URL}
+            class="flex items-center gap-3 text-[23px] font-semibold tracking-[-0.02em] text-ink no-underline hover:opacity-80"
+        >
+            <svg
+                width="40"
+                height="40"
+                viewBox="0 0 40 40"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+            >
+                <path d="M3 34 L37 14"></path>
+                <path d="M17 26 v-7 l5-4 5 4 v2"></path>
+                <rect
+                    x="20"
+                    y="20"
+                    width="3"
+                    height="3"
+                    class="fill-primary"
+                    stroke="none"
+                ></rect>
+            </svg>
+            <span>{site.brand}</span>
+        </a>
+        <nav
+            aria-label="Główna nawigacja"
+            class="max-md:order-3 max-md:w-full"
+        >
+            <ul class="m-0 flex list-none flex-wrap gap-x-[26px] gap-y-2 p-0 text-[15px] font-semibold text-ink">
+                {site.nav.map(({ label, href }) => (
+                    <li>
+                        <a
+                            {href}
+                            class="no-underline hover:opacity-80"
+                        >
+                            {label}
+                        </a>
+                    </li>
+                ))}
+            </ul>
+        </nav>
+        <Button
+            href={contact.phoneHref}
+            icon="Phone"
+            size="sm"
+        >
+            {site.callLabel}
+        </Button>
+    </div>
+</Section>

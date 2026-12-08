@@ -1,0 +1,154 @@
+---
+import { getRidge } from '../lib/content';
+
+interface Props {
+    /** Show the peak names. Turn off where the ridge is purely decorative. */
+    labels?: boolean;
+}
+
+const { labels = true } = Astro.props;
+const { ariaLabel, peaks } = await getRidge();
+const description = `${ariaLabel}: ${peaks.map((peak) => `${peak.name} ${peak.height} m`).join(', ')}`;
+---
+
+<svg
+    viewBox="0 0 1440 240"
+    class="block h-auto w-full"
+    role={labels ? 'img' : undefined}
+    aria-label={labels ? description : undefined}
+    aria-hidden={labels ? undefined : 'true'}
+>
+    <g class="fill-ridge-star opacity-(--theme-ridge-stars)">
+        <circle
+            cx="90"
+            cy="30"
+            r="1.4"
+        ></circle>
+        <circle
+            cx="160"
+            cy="62"
+            r="1"
+        ></circle>
+        <circle
+            cx="310"
+            cy="22"
+            r="1.6"
+        ></circle>
+        <circle
+            cx="420"
+            cy="58"
+            r="1"
+        ></circle>
+        <circle
+            cx="520"
+            cy="34"
+            r="1.3"
+        ></circle>
+        <circle
+            cx="640"
+            cy="18"
+            r="1"
+        ></circle>
+        <circle
+            cx="700"
+            cy="70"
+            r="1.5"
+        ></circle>
+        <circle
+            cx="790"
+            cy="40"
+            r="1"
+        ></circle>
+        <circle
+            cx="860"
+            cy="16"
+            r="1.3"
+        ></circle>
+        <circle
+            cx="980"
+            cy="52"
+            r="1"
+        ></circle>
+        <circle
+            cx="1060"
+            cy="24"
+            r="1.5"
+        ></circle>
+        <circle
+            cx="1290"
+            cy="36"
+            r="1.2"
+        ></circle>
+        <circle
+            cx="1370"
+            cy="68"
+            r="1"
+        ></circle>
+        <circle
+            cx="1400"
+            cy="20"
+            r="1.4"
+        ></circle>
+    </g>
+    <g class="[&_path]:fill-ridge-far [&_rect]:fill-ridge-far">
+        <path d="M0 170 C70 150 150 108 220 101 C285 106 350 132 430 146 C480 150 515 132 548 130 C585 134 605 156 640 158 C690 158 760 120 820 112 C860 108 890 110 920 114 C975 124 1010 136 1040 132 C1090 118 1130 60 1180 49 C1230 56 1290 104 1360 128 C1400 140 1420 146 1440 150 L1440 240 L0 240 Z"></path>
+        <rect
+            x="216"
+            y="86"
+            width="8"
+            height="15"
+        ></rect>
+        <rect
+            x="212"
+            y="82"
+            width="16"
+            height="5"
+        ></rect>
+        <path
+            d="M1180 49 L1180 12 M1174 22 L1186 22 M1175 32 L1185 32"
+            class="fill-none! stroke-ridge-far stroke-3"
+        ></path>
+    </g>
+    <path
+        class="fill-ridge-mid"
+        d="M0 205 C120 180 240 170 360 176 C470 182 560 196 660 190 C770 183 860 168 980 172 C1090 176 1190 194 1300 186 C1370 181 1410 176 1440 178 L1440 240 L0 240 Z"
+    ></path>
+    <path
+        class="fill-ridge-near"
+        d="M0 240 L0 222 C160 214 300 210 460 216 C560 220 620 226 700 224 L760 224 L1440 226 L1440 240 Z"
+    ></path>
+    <g transform="translate(718 200)">
+        <path
+            class="fill-ridge-near"
+            d="M0 24 L0 10 L11 1 L22 10 L22 24 Z"
+        ></path>
+        <rect
+            class="fill-ridge-lamp"
+            x="8"
+            y="13"
+            width="6"
+            height="6"
+        ></rect>
+    </g>
+    {labels && (
+        <g class="fill-ridge-label text-[13px] font-semibold max-md:hidden">
+            {peaks.map((peak) => (
+                <>
+                    {peak.stem && (
+                        <path
+                            d={`M${peak.x} ${peak.stem[0]} L${peak.x} ${peak.stem[1]}`}
+                            class="stroke-ridge-label stroke-1"
+                        />
+                    )}
+                    <text
+                        x={peak.x}
+                        y={peak.labelY}
+                        text-anchor={peak.anchor}
+                    >
+                        {peak.name} · {peak.height}
+                    </text>
+                </>
+            ))}
+        </g>
+    )}
+</svg>

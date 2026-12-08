@@ -1,0 +1,41 @@
+[
+    {
+        "id": "hero",
+        "eyebrow": "Brenna · Beskid Śląski · {season}",
+        "title": "Dom na końcu doliny.",
+        "text": "Dalej jest już tylko las, szlak i bardzo ciemne niebo. Cisza dla rodzin, światłowód dla tych, którzy pracują zdalnie.",
+        "actions": [
+            {
+                "label": "Zapytaj o termin",
+                "href": "#kontakt",
+                "variant": "primary"
+            },
+            {
+                "label": "Co jest za furtką",
+                "href": "#okolica",
+                "variant": "outline"
+            }
+        ],
+        "photo": {
+            "winter-day": "terrace-winter-day",
+            "winter-night": "house-night",
+            "summer-day": "garden-swing-summer",
+            "summer-night": "terrace-night"
+        }
+    },
+    {
+        "id": "area",
+        "title": "Co jest za furtką",
+        "text": "Brenna leży w dolinie Brennicy, otoczona szczytami Beskidu Śląskiego. Zimą śnieg i cisza, latem szlaki, rzeka i las."
+    },
+    {
+        "id": "practical",
+        "title": "Praktycznie i szczerze",
+        "text": "Koniec doliny ma swoje uroki i swoje zasady. Lepiej wiedzieć przed przyjazdem."
+    },
+    {
+        "id": "contact",
+        "title": "Zadzwoń albo napisz. Odpowiadamy osobiście.",
+        "text": "Nie ma tu systemu rezerwacji. Jest rodzina, która zna każdy kąt domu i doradzi, kiedy przyjechać."
+    }
+]

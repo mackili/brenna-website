@@ -1,0 +1,25 @@
+---
+import { icons } from '@lucide/astro';
+
+interface Props {
+    /** Lucide icon name in PascalCase, e.g. "MoonStar". Browse https://lucide.dev/icons. */
+    name: string;
+    size?: number;
+    class?: string;
+}
+
+const { name, size = 24, class: className } = Astro.props;
+const Lucide = (icons as Record<string, any>)[name];
+if (!Lucide) {
+    throw new Error(
+        `Unknown Lucide icon "${name}". Use a PascalCase name from https://lucide.dev/icons, e.g. "MoonStar".`,
+    );
+}
+---
+
+<Lucide
+    {size}
+    stroke-width={1.6}
+    class={className}
+    aria-hidden="true"
+/>
