@@ -1,4 +1,4 @@
-@import 'tailwindcss';
+@import "tailwindcss";
 
 /*
  * Theme colours are runtime CSS variables (--theme-*), generated from the `themes` collection by

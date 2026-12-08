@@ -1,5 +1,5 @@
 ---
-import Icon from './Icon.astro';
+import Icon from "./Icon.astro";
 
 interface Props {
     /** Which <html> data attribute the group controls, e.g. "season" or "mode". */
@@ -40,12 +40,12 @@ const { axis, label, options } = Astro.props;
 <script>
     const root = document.documentElement;
     const buttons =
-        document.querySelectorAll<HTMLButtonElement>('[data-theme-axis]');
+        document.querySelectorAll<HTMLButtonElement>("[data-theme-axis]");
 
     function sync() {
         for (const button of buttons) {
             button.setAttribute(
-                'aria-pressed',
+                "aria-pressed",
                 String(
                     root.dataset[button.dataset.themeAxis!] ===
                         button.dataset.value,
@@ -55,7 +55,7 @@ const { axis, label, options } = Astro.props;
     }
 
     for (const button of buttons) {
-        button.addEventListener('click', () => {
+        button.addEventListener("click", () => {
             const axis = button.dataset.themeAxis!;
             root.dataset[axis] = button.dataset.value!;
             root.dataset.theme = `${root.dataset.season}-${root.dataset.mode}`;
@@ -67,7 +67,7 @@ const { axis, label, options } = Astro.props;
     }
 
     document
-        .querySelectorAll<HTMLElement>('[data-toggle-group]')
-        .forEach((group) => (group.dataset.ready = ''));
+        .querySelectorAll<HTMLElement>("[data-toggle-group]")
+        .forEach((group) => (group.dataset.ready = ""));
     sync();
 </script>

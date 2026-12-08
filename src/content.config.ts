@@ -1,6 +1,6 @@
-import { defineCollection, reference } from 'astro:content';
-import { file } from 'astro/loaders';
-import { z } from 'astro/zod';
+import { defineCollection, reference } from "astro:content";
+import { file } from "astro/loaders";
+import { z } from "astro/zod";
 
 /*
  * All site content lives in src/content/*.json and is validated here. See AGENTS.md for the editing guide.
@@ -12,7 +12,7 @@ const icon = z
     .string()
     .regex(
         /^[A-Z][A-Za-z0-9]*$/,
-        'Use a PascalCase Lucide icon name, e.g. MoonStar',
+        "Use a PascalCase Lucide icon name, e.g. MoonStar",
     );
 
 /** List collections: the loader numbers entries by their position in the file, so editors never manage an order field. */
@@ -27,22 +27,22 @@ const ordered = (path: string) =>
 const order = z.number();
 const hex = z
     .string()
-    .regex(/^#[0-9A-Fa-f]{6}$/, 'Use a 6-digit hex colour, e.g. #2F5A4C');
+    .regex(/^#[0-9A-Fa-f]{6}$/, "Use a 6-digit hex colour, e.g. #2F5A4C");
 
 /** A photo slot: one photo id for every theme, or a { "<season>-<mode>": photo id } map for a themed photo. */
 const photoSlot = z.union([
-    reference('photos'),
-    z.record(z.string(), reference('photos')),
+    reference("photos"),
+    z.record(z.string(), reference("photos")),
 ]);
 
 const action = z.object({
     label: z.string(),
     href: z.string(),
-    variant: z.enum(['primary', 'outline']).default('primary'),
+    variant: z.enum(["primary", "outline"]).default("primary"),
 });
 
 const site = defineCollection({
-    loader: file('src/content/site.json'),
+    loader: file("src/content/site.json"),
     schema: z.object({
         lang: z.string(),
         brand: z.string(),
@@ -56,13 +56,13 @@ const site = defineCollection({
             label: z.string(),
             seasons: z.array(
                 z.object({
-                    value: z.enum(['winter', 'summer']),
+                    value: z.enum(["winter", "summer"]),
                     label: z.string(),
                 }),
             ),
             modes: z.array(
                 z.object({
-                    value: z.enum(['day', 'night']),
+                    value: z.enum(["day", "night"]),
                     label: z.string(),
                     icon,
                 }),
@@ -72,7 +72,7 @@ const site = defineCollection({
 });
 
 const contact = defineCollection({
-    loader: file('src/content/contact.json'),
+    loader: file("src/content/contact.json"),
     schema: z.object({
         phone: z.string(),
         email: z.string(),
@@ -81,10 +81,10 @@ const contact = defineCollection({
 });
 
 const themes = defineCollection({
-    loader: file('src/content/themes.json'),
+    loader: file("src/content/themes.json"),
     schema: z.object({
-        season: z.enum(['winter', 'summer']),
-        mode: z.enum(['day', 'night']),
+        season: z.enum(["winter", "summer"]),
+        mode: z.enum(["day", "night"]),
         seasonLabel: z.string(),
         colors: z.object({
             sky: hex,
@@ -112,12 +112,12 @@ const themes = defineCollection({
 });
 
 const photos = defineCollection({
-    loader: file('src/content/photos.json'),
+    loader: file("src/content/photos.json"),
     schema: ({ image }) => z.object({ image: image(), alt: z.string() }),
 });
 
 const ridge = defineCollection({
-    loader: file('src/content/ridge.json'),
+    loader: file("src/content/ridge.json"),
     schema: z.object({
         ariaLabel: z.string(),
         peaks: z.array(
@@ -127,7 +127,7 @@ const ridge = defineCollection({
                 // Position of the label inside the 1440x240 drawing. Geometry, change only together with the drawing.
                 x: z.number(),
                 labelY: z.number(),
-                anchor: z.enum(['start', 'middle']),
+                anchor: z.enum(["start", "middle"]),
                 stem: z.tuple([z.number(), z.number()]).optional(),
             }),
         ),
@@ -135,7 +135,7 @@ const ridge = defineCollection({
 });
 
 const sections = defineCollection({
-    loader: file('src/content/sections.json'),
+    loader: file("src/content/sections.json"),
     schema: z.object({
         eyebrow: z.string().optional(),
         title: z.string(),
@@ -146,12 +146,12 @@ const sections = defineCollection({
 });
 
 const facts = defineCollection({
-    loader: ordered('src/content/facts.json'),
+    loader: ordered("src/content/facts.json"),
     schema: z.object({ order, icon, text: z.string() }),
 });
 
 const audiences = defineCollection({
-    loader: ordered('src/content/audiences.json'),
+    loader: ordered("src/content/audiences.json"),
     schema: z.object({
         order,
         anchor: z.string(),
@@ -163,18 +163,18 @@ const audiences = defineCollection({
 });
 
 const activities = defineCollection({
-    loader: ordered('src/content/activities.json'),
+    loader: ordered("src/content/activities.json"),
     schema: z.object({ order, icon, title: z.string(), text: z.string() }),
 });
 
 const practicalInfo = defineCollection({
-    loader: ordered('src/content/practical-info.json'),
+    loader: ordered("src/content/practical-info.json"),
     schema: z.object({ order, label: z.string(), value: z.string() }),
 });
 
 const gallery = defineCollection({
-    loader: ordered('src/content/gallery.json'),
-    schema: z.object({ order, photo: reference('photos') }),
+    loader: ordered("src/content/gallery.json"),
+    schema: z.object({ order, photo: reference("photos") }),
 });
 
 export const collections = {

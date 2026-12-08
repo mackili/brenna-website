@@ -1,7 +1,7 @@
 ---
-import { Image } from 'astro:assets';
-import { getCollection, getEntry } from 'astro:content';
-import type { PhotoSlot } from '../lib/content';
+import { Image } from "astro:assets";
+import { getCollection, getEntry } from "astro:content";
+import type { PhotoSlot } from "../lib/content";
 
 interface Props {
     photo: PhotoSlot;
@@ -14,25 +14,25 @@ interface Props {
 
 const {
     photo,
-    height = '300px',
-    radius = '0',
-    sizes = '(min-width: 1240px) 600px, 100vw',
+    height = "300px",
+    radius = "0",
+    sizes = "(min-width: 1240px) 600px, 100vw",
 } = Astro.props;
 
 // A themed slot renders each distinct photo once and CSS shows the one that belongs to the active theme.
 // Full class names so Tailwind can see them. Without JavaScript <html> has no data-theme and winter-day is shown.
 const showInTheme: Record<string, string> = {
-    'winter-day':
-        'in-data-[theme=winter-day]:block [:root:not([data-theme])_&]:block',
-    'winter-night': 'in-data-[theme=winter-night]:block',
-    'summer-day': 'in-data-[theme=summer-day]:block',
-    'summer-night': 'in-data-[theme=summer-night]:block',
+    "winter-day":
+        "in-data-[theme=winter-day]:block [:root:not([data-theme])_&]:block",
+    "winter-night": "in-data-[theme=winter-night]:block",
+    "summer-day": "in-data-[theme=summer-day]:block",
+    "summer-night": "in-data-[theme=summer-night]:block",
 };
 
-const themeIds = (await getCollection('themes')).map((theme) => theme.id);
+const themeIds = (await getCollection("themes")).map((theme) => theme.id);
 const refs =
-    'collection' in photo ? [{ ref: photo, themes: [] as string[] }] : [];
-if (!('collection' in photo)) {
+    "collection" in photo ? [{ ref: photo, themes: [] as string[] }] : [];
+if (!("collection" in photo)) {
     const byPhoto = new Map<
         string,
         { ref: (typeof photo)[string]; themes: string[] }
@@ -72,10 +72,10 @@ const images = await Promise.all(
             loading="lazy"
             decoding="async"
             class:list={[
-                'size-full object-cover',
+                "size-full object-cover",
                 themes.length
-                    ? ['hidden', themes.map((id) => showInTheme[id])]
-                    : 'block',
+                    ? ["hidden", themes.map((id) => showInTheme[id])]
+                    : "block",
             ]}
         />
     ))}

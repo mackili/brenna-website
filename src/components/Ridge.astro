@@ -1,5 +1,5 @@
 ---
-import { getRidge } from '../lib/content';
+import { getRidge } from "../lib/content";
 
 interface Props {
     /** Show the peak names. Turn off where the ridge is purely decorative. */
@@ -8,15 +8,15 @@ interface Props {
 
 const { labels = true } = Astro.props;
 const { ariaLabel, peaks } = await getRidge();
-const description = `${ariaLabel}: ${peaks.map((peak) => `${peak.name} ${peak.height} m`).join(', ')}`;
+const description = `${ariaLabel}: ${peaks.map((peak) => `${peak.name} ${peak.height} m`).join(", ")}`;
 ---
 
 <svg
     viewBox="0 0 1440 240"
     class="block h-auto w-full"
-    role={labels ? 'img' : undefined}
+    role={labels ? "img" : undefined}
     aria-label={labels ? description : undefined}
-    aria-hidden={labels ? undefined : 'true'}
+    aria-hidden={labels ? undefined : "true"}
 >
     <g class="fill-ridge-star opacity-(--theme-ridge-stars)">
         <circle

@@ -1,5 +1,5 @@
 ---
-import Eyebrow from './Eyebrow.astro';
+import Eyebrow from "./Eyebrow.astro";
 
 interface Props {
     title: string;
@@ -8,8 +8,8 @@ interface Props {
     /** Heading level in the document outline. */
     level?: 1 | 2;
     /** Visual size of the title. */
-    size?: 'display' | 'xl' | 'lg';
-    align?: 'start' | 'center';
+    size?: "display" | "xl" | "lg";
+    align?: "start" | "center";
 }
 
 const {
@@ -17,26 +17,26 @@ const {
     eyebrow,
     text,
     level = 2,
-    size = 'xl',
-    align = 'start',
+    size = "xl",
+    align = "start",
 } = Astro.props;
-const Heading = `h${level}` as 'h1' | 'h2';
+const Heading = `h${level}` as "h1" | "h2";
 
 const sizes = {
-    display: 'text-[clamp(44px,8vw,80px)] leading-[0.96] tracking-[-0.045em]',
-    xl: 'text-[clamp(34px,5vw,48px)] leading-[1.04] tracking-[-0.03em]',
-    lg: 'max-w-[16em] text-[clamp(34px,6vw,56px)] leading-[1.02] tracking-[-0.035em]',
+    display: "text-[clamp(44px,8vw,80px)] leading-[0.96] tracking-[-0.045em]",
+    xl: "text-[clamp(34px,5vw,48px)] leading-[1.04] tracking-[-0.03em]",
+    lg: "max-w-[16em] text-[clamp(34px,6vw,56px)] leading-[1.02] tracking-[-0.035em]",
 };
 ---
 
 <div
     class:list={[
-        'flex flex-col gap-[22px]',
-        align === 'center' && 'items-center text-center',
+        "flex flex-col gap-[22px]",
+        align === "center" && "items-center text-center",
     ]}
 >
     {eyebrow && <Eyebrow text={eyebrow} />}
-    <Heading class:list={['font-medium text-ink', sizes[size]]}>
+    <Heading class:list={["font-medium text-ink", sizes[size]]}>
         {title}
     </Heading>
     {text && (
@@ -44,11 +44,11 @@ const sizes = {
             {text}
         </p>
     )}
-    {Astro.slots.has('default') && (
+    {Astro.slots.has("default") && (
         <div
             class:list={[
-                'mt-1.5 flex flex-wrap gap-3',
-                align === 'center' && 'justify-center',
+                "mt-1.5 flex flex-wrap gap-3",
+                align === "center" && "justify-center",
             ]}
         >
             <slot />

@@ -1,11 +1,11 @@
 ---
-type Space = 'none' | 'xs' | 'sm' | 'md' | 'lg';
+type Space = "none" | "xs" | "sm" | "md" | "lg";
 
 interface Props {
-    as?: 'section' | 'div' | 'header';
+    as?: "section" | "div" | "header";
     id?: string;
     /** Background band. "none" leaves the page background. */
-    tone?: 'none' | 'sky' | 'surface' | 'sunken' | 'near';
+    tone?: "none" | "sky" | "surface" | "sunken" | "near";
     top?: Space;
     bottom?: Space;
     /** Full-bleed content, without the centred container. */
@@ -15,35 +15,35 @@ interface Props {
 }
 
 const {
-    as: Tag = 'section',
+    as: Tag = "section",
     id,
-    tone = 'none',
-    top = 'lg',
-    bottom = 'lg',
+    tone = "none",
+    top = "lg",
+    bottom = "lg",
     bleed = false,
     bordered = false,
 } = Astro.props;
 
 const tones = {
-    none: '',
-    sky: 'bg-sky',
-    surface: 'bg-surface',
-    sunken: 'bg-sunken',
-    near: 'bg-near text-white',
+    none: "",
+    sky: "bg-sky",
+    surface: "bg-surface",
+    sunken: "bg-sunken",
+    near: "bg-near text-white",
 };
 const tops = {
-    none: 'pt-0',
-    xs: 'pt-2',
-    sm: 'pt-6',
-    md: 'pt-8 md:pt-12',
-    lg: 'pt-14 md:pt-24',
+    none: "pt-0",
+    xs: "pt-2",
+    sm: "pt-6",
+    md: "pt-8 md:pt-12",
+    lg: "pt-14 md:pt-24",
 };
 const bottoms = {
-    none: 'pb-0',
-    xs: 'pb-2',
-    sm: 'pb-6',
-    md: 'pb-8 md:pb-12',
-    lg: 'pb-14 md:pb-24',
+    none: "pb-0",
+    xs: "pb-2",
+    sm: "pb-6",
+    md: "pb-8 md:pb-12",
+    lg: "pb-14 md:pb-24",
 };
 ---
 
@@ -53,7 +53,7 @@ const bottoms = {
         tones[tone],
         tops[top],
         bottoms[bottom],
-        bordered && 'border-t border-line',
+        bordered && "border-t border-line",
     ]}
 >
     {bleed ? (
